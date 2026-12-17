@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load original dataset
-df = pd.read_csv("/Users/annazakreva/Documents/GitHub/HackUPC2026/rules data/antipatterns.csv")  # replace with your file name
+df = pd.read_csv("data/rules_sources/antipatterns.csv")  # replace with your file name
 
 # Build "bad" rows
 bad_df = df[["name", "category", "bad_example"]].copy()
@@ -20,6 +20,6 @@ test_examples = pd.concat([bad_df, good_df], ignore_index=True)
 test_examples = test_examples[["code", "type", "name", "category"]]
 
 # Save to CSV
-test_examples.to_csv("/Users/annazakreva/Documents/GitHub/HackUPC2026/code tests/AntiPatternsDataset/test_examples.csv", index=False)
+test_examples.to_csv("examples/datasets/AntiPatternsDataset/test_examples.csv", index=False)
 
 print("test_examples.csv created successfully")

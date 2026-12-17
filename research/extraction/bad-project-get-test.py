@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load original dataset
-df = pd.read_csv("/Users/annazakreva/Documents/GitHub/HackUPC2026/rules data/bad-project.csv")  # replace with your file name
+df = pd.read_csv("data/rules_sources/bad-project.csv")  # replace with your file name
 
 # Build "bad" rows
 bad_df = df[["Name", "Message", "Wrong Example"]].copy()
@@ -20,6 +20,6 @@ test_examples = pd.concat([bad_df, good_df], ignore_index=True)
 test_examples = test_examples[["code", "type", "Name", "Message"]]
 
 # Save to CSV
-test_examples.to_csv("/Users/annazakreva/Documents/GitHub/HackUPC2026/code tests/BadProjectDataset/test_examples.csv", index=False)
+test_examples.to_csv("examples/datasets/BadProjectDataset/test_examples.csv", index=False)
 
 print("test_examples.csv created successfully")

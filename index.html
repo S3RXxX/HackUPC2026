@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Code Smell Meme Generator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐛</text></svg>" />
+    <!-- Runs the Streamlit app (app.py) fully in the browser with stlite + Pyodide.
+         No server needed, so this works on GitHub Pages. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+
+      // Folder that contains this page; the Python side downloads meme images from here.
+      const baseUrl = new URL(".", window.location.href).href;
+
+      const pythonFiles = [
+        "app.py",
+        "memegen/__init__.py",
+        "memegen/layout.py",
+        "memegen/llm.py",
+        "memegen/pipeline.py",
+        "examples/snippets/calculate_total.py",
+        "examples/snippets/helper_code.py",
+        "examples/snippets/parse_json.py",
+      ];
+      const dataFiles = ["data/memes.json", "data/rules.csv", "fonts/Anton-Regular.ttf"];
+
+      const files = { "web_config.json": JSON.stringify({ base_url: baseUrl }) };
+      for (const path of [...pythonFiles, ...dataFiles]) {
+        files[path] = { url: new URL(path, baseUrl).href };
+      }
+
+      mount(
+        {
+          requirements: ["numpy", "Pillow", "requests"],
+          entrypoint: "app.py",
+          files,
+          streamlitConfig: { "client.toolbarMode": "viewer" },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>

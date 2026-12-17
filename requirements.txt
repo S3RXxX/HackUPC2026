@@ -1,0 +1,7 @@
+streamlit>=1.50
+anthropic>=2.0
+openai>=2.0
+numpy
+Pillow
+# Optional: better meme search with sentence embeddings (falls back to TF-IDF without it)
+# sentence-transformers
